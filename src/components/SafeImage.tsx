@@ -23,10 +23,10 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#e9eff2] via-[#f4f7f8] to-[#dde7ec] text-[#0F5C6E] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#E7EFF6] via-[#F4F7FA] to-[#DCE8F3] text-[#0B63A6] p-6 text-center ${className}`}
       >
         <Sparkles className="w-7 h-7 mb-2 opacity-70" strokeWidth={1.5} aria-hidden="true" />
-        <span className="text-sm font-medium text-[#0E1A24]/80">{fallbackTitle}</span>
+        <span className="text-sm font-medium text-[#0D2238]/80">{fallbackTitle}</span>
       </div>
     );
   }

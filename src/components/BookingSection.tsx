@@ -81,7 +81,7 @@ export function BookingSection({
             `Телефон: ${phone.trim()}`,
             address.trim() ? `Адрес: ${address.trim()}` : null,
             `Услуга: ${activeServiceTitle}`,
-            `Объект: ${t.estimator.propertyTypes[estimateInput.propertyType]} · ${estimateInput.areaSqm} м²`,
+            `Объект: ${t.estimator.propertyTypes[estimateInput.propertyType]}, ${estimateInput.areaSqm} м²`,
             `Санузлы: ${estimateInput.bathrooms}`,
             addonNames.length > 0 ? `Доп. услуги: ${addonNames.join(', ')}` : null,
             `Дата: ${date} (${timeSlot})`,
@@ -95,7 +95,7 @@ export function BookingSection({
               `Telefon: ${phone.trim()}`,
               address.trim() ? `Manzil: ${address.trim()}` : null,
               `Xizmat: ${activeServiceTitle}`,
-              `Obyekt: ${t.estimator.propertyTypes[estimateInput.propertyType]} · ${estimateInput.areaSqm} m²`,
+              `Obyekt: ${t.estimator.propertyTypes[estimateInput.propertyType]}, ${estimateInput.areaSqm} m²`,
               `Hammomlar: ${estimateInput.bathrooms}`,
               addonNames.length > 0 ? `Qo'shimcha: ${addonNames.join(', ')}` : null,
               `Sana: ${date} (${timeSlot})`,
@@ -108,7 +108,7 @@ export function BookingSection({
               `Phone: ${phone.trim()}`,
               address.trim() ? `Address: ${address.trim()}` : null,
               `Service: ${activeServiceTitle}`,
-              `Property: ${t.estimator.propertyTypes[estimateInput.propertyType]} · ${estimateInput.areaSqm} m²`,
+              `Property: ${t.estimator.propertyTypes[estimateInput.propertyType]}, ${estimateInput.areaSqm} m²`,
               `Bathrooms: ${estimateInput.bathrooms}`,
               addonNames.length > 0 ? `Extras: ${addonNames.join(', ')}` : null,
               `Date: ${date} (${timeSlot})`,
@@ -142,102 +142,95 @@ export function BookingSection({
   };
 
   return (
-    <section id="booking" className="w-full py-20 lg:py-24 bg-[#F7F8FA]">
+    <section id="booking" className="w-full py-20 lg:py-28 bg-[#F4F7FA]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Column: Heading + Direct Verified Contact Channels */}
+          {/* Left Column: Heading + Direct Contact Channels */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-3">
-              <p className="text-xs font-semibold tracking-wide text-[#0F5C6E]">
-                {t.booking.kicker}
-              </p>
               <h2
                 style={{ textWrap: 'balance' }}
-                className="font-display text-[clamp(2rem,3.4vw,3rem)] leading-[1.1] font-semibold tracking-tight text-[#0E1A24]"
+                className="text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] font-bold tracking-[-0.03em] text-[#0D2238]"
               >
                 {t.booking.title}
               </h2>
-              <p className="text-sm sm:text-[15px] text-[#4A5968] leading-relaxed">
+              <p className="text-[15px] sm:text-[16px] text-[#42566B] leading-relaxed">
                 {t.booking.subtitle}
               </p>
             </div>
 
-            <div className="border-t border-[#E2E7ED] pt-6 space-y-5">
+            <div className="border-t border-[#D6E1EC] pt-6 space-y-5">
               <div className="space-y-1">
-                <h3 className="text-sm font-semibold text-[#0E1A24]">{t.booking.directTitle}</h3>
-                <p className="text-xs text-[#64748B] leading-relaxed">{t.booking.directSubtitle}</p>
+                <h3 className="text-sm font-semibold text-[#0D2238]">{t.booking.directTitle}</h3>
+                <p className="text-sm text-[#5E7287] leading-relaxed">{t.booking.directSubtitle}</p>
               </div>
 
               <ul className="space-y-3.5 text-sm">
                 <li className="flex items-center gap-3">
-                  <Phone className="w-4 h-4 text-[#0F5C6E] shrink-0" aria-hidden="true" />
-                  <span className="text-[#64748B] w-24 shrink-0">{t.booking.phoneLabel}</span>
+                  <Phone className="w-4 h-4 text-[#0B63A6] shrink-0" aria-hidden="true" />
+                  <span className="text-[#5E7287] w-24 shrink-0">{t.booking.phoneLabel}</span>
                   <a
                     href={BUSINESS_CONFIG.phoneHref}
-                    className="font-mono text-[#0E1A24] hover:text-[#0F5C6E] transition-colors tabular-nums"
+                    className="font-semibold text-[#0D2238] hover:text-[#0B63A6] transition-colors tabular-nums"
                   >
                     {BUSINESS_CONFIG.phoneDisplay}
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Instagram className="w-4 h-4 text-[#0F5C6E] shrink-0" aria-hidden="true" />
-                  <span className="text-[#64748B] w-24 shrink-0">{t.booking.instagramLabel}</span>
+                  <Instagram className="w-4 h-4 text-[#0B63A6] shrink-0" aria-hidden="true" />
+                  <span className="text-[#5E7287] w-24 shrink-0">{t.booking.instagramLabel}</span>
                   <a
                     href={BUSINESS_CONFIG.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#0E1A24] hover:text-[#0F5C6E] underline underline-offset-2 decoration-[#CBD5E1] transition-colors"
+                    className="font-medium text-[#0D2238] hover:text-[#0B63A6] underline underline-offset-2 decoration-[#C8D7E6] transition-colors"
                   >
                     {BUSINESS_CONFIG.instagramHandle}
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Send className="w-4 h-4 text-[#0F5C6E] shrink-0" aria-hidden="true" />
-                  <span className="text-[#64748B] w-24 shrink-0">{t.booking.telegramLabel}</span>
+                  <Send className="w-4 h-4 text-[#0B63A6] shrink-0" aria-hidden="true" />
+                  <span className="text-[#5E7287] w-24 shrink-0">{t.booking.telegramLabel}</span>
                   <a
                     href={BUSINESS_CONFIG.telegramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#0E1A24] hover:text-[#0F5C6E] underline underline-offset-2 decoration-[#CBD5E1] transition-colors"
+                    className="font-medium text-[#0D2238] hover:text-[#0B63A6] underline underline-offset-2 decoration-[#C8D7E6] transition-colors"
                   >
                     {BUSINESS_CONFIG.telegramHandle}
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Clock className="w-4 h-4 text-[#0F5C6E] shrink-0" aria-hidden="true" />
-                  <span className="text-[#64748B] w-24 shrink-0">{t.booking.hoursLabel}</span>
-                  <span className="font-mono text-[#0E1A24] tabular-nums">
+                  <Clock className="w-4 h-4 text-[#0B63A6] shrink-0" aria-hidden="true" />
+                  <span className="text-[#5E7287] w-24 shrink-0">{t.booking.hoursLabel}</span>
+                  <span className="font-medium text-[#0D2238] tabular-nums">
                     {BUSINESS_CONFIG.hoursDisplay}
                   </span>
                 </li>
               </ul>
-
-              <p className="text-xs text-[#64748B] pt-2 border-t border-[#E2E7ED]">
-                {t.booking.paymentNote}
-              </p>
             </div>
           </div>
 
-          {/* Right Column: Validated Booking Form OR Ready Summary */}
-          <div className="lg:col-span-7 bg-white border border-[#E2E7ED] rounded-lg p-6 sm:p-8">
+          {/* Right Column: Validated Form OR Ready Summary */}
+          <div className="lg:col-span-7 bg-white border border-[#D6E1EC] rounded-2xl p-6 sm:p-8">
             {submitted ? (
               <div className="space-y-6">
-                <div className="space-y-2 border-b border-[#E2E7ED] pb-4">
-                  <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#0F5C6E]">
+                <div className="space-y-2 border-b border-[#E7EFF6] pb-4">
+                  <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B63A6]">
                     <Check className="w-4 h-4" strokeWidth={2.5} aria-hidden="true" />
                     <span>
                       {t.booking.success.orderCodeLabel}: {submitted.code}
                     </span>
                   </div>
-                  <h3 className="font-display text-3xl font-semibold text-[#0E1A24]">
+                  <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#0D2238]">
                     {t.booking.success.title}
                   </h3>
-                  <p className="text-sm text-[#4A5968] leading-relaxed">
+                  <p className="text-sm text-[#42566B] leading-relaxed">
                     {t.booking.success.subtitle}
                   </p>
                 </div>
 
-                <pre className="p-4 bg-[#F7F8FA] border border-[#E2E7ED] rounded-md text-xs sm:text-[13px] font-mono text-[#0E1A24] whitespace-pre-wrap leading-relaxed">
+                <pre className="p-4 bg-[#F4F7FA] border border-[#D6E1EC] rounded-xl text-[13px] font-sans text-[#0D2238] whitespace-pre-wrap leading-relaxed tabular-nums">
                   {submitted.summaryText}
                 </pre>
 
@@ -245,7 +238,7 @@ export function BookingSection({
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center justify-center gap-2 py-3 px-4 text-sm font-semibold text-white bg-[#0F5C6E] hover:bg-[#0A4654] rounded-md transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 py-3 px-4 text-sm font-semibold text-white bg-[#0B63A6] hover:bg-[#084E84] rounded-lg transition-colors cursor-pointer"
                   >
                     {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                     <span>{copied ? t.booking.success.copied : t.booking.success.copySummary}</span>
@@ -255,19 +248,19 @@ export function BookingSection({
                     href={submitted.telegramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 py-3 px-4 text-sm font-semibold text-[#0E1A24] border border-[#CBD5E1] hover:border-[#0F5C6E] rounded-md transition-colors"
+                    className="inline-flex items-center justify-center gap-2 py-3 px-4 text-sm font-semibold text-[#0D2238] border border-[#C8D7E6] hover:border-[#0B63A6] rounded-lg transition-colors"
                   >
                     <Send className="w-4 h-4" aria-hidden="true" />
                     <span>{t.booking.success.openTelegram}</span>
                   </a>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#F1F4F7]">
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#E7EFF6]">
                   <a
                     href={BUSINESS_CONFIG.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0F5C6E] hover:text-[#0A4654]"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B63A6] hover:text-[#084E84]"
                   >
                     <Instagram className="w-4 h-4" aria-hidden="true" />
                     <span>{t.booking.success.openInstagram}</span>
@@ -276,7 +269,7 @@ export function BookingSection({
                   <button
                     type="button"
                     onClick={() => setSubmitted(null)}
-                    className="text-sm font-medium text-[#64748B] hover:text-[#0E1A24] cursor-pointer"
+                    className="text-sm font-medium text-[#5E7287] hover:text-[#0D2238] cursor-pointer"
                   >
                     {t.booking.success.newRequest}
                   </button>
@@ -284,20 +277,19 @@ export function BookingSection({
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                {/* Attached Estimate Recap Strip */}
-                <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[#E2E7ED] text-sm">
-                  <span className="text-[#4A5968]">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[#E7EFF6] text-sm">
+                  <span className="text-[#42566B]">
                     {t.booking.estimatedBanner}{' '}
-                    <strong className="font-semibold text-[#0E1A24]">{activeServiceTitle}</strong>
+                    <strong className="font-semibold text-[#0D2238]">{activeServiceTitle}</strong>
                   </span>
-                  <span className="font-mono font-medium text-[#0F5C6E] tabular-nums">
+                  <span className="font-bold text-[#0B63A6] tabular-nums">
                     {formatUZS(estimate.totalLowUZS)} – {formatUZS(estimate.totalHighUZS)}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="booking-name" className="block text-sm font-medium text-[#0E1A24]">
+                    <label htmlFor="booking-name" className="block text-sm font-medium text-[#0D2238]">
                       {t.booking.nameLabel}
                     </label>
                     <input
@@ -309,8 +301,8 @@ export function BookingSection({
                         if (errors.name) setErrors({ ...errors, name: undefined });
                       }}
                       placeholder={t.booking.namePlaceholder}
-                      className={`w-full h-11 px-3.5 text-sm text-[#0E1A24] bg-white border rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F5C6E] ${
-                        errors.name ? 'border-red-500' : 'border-[#CBD5E1]'
+                      className={`w-full h-11 px-3.5 text-sm text-[#0D2238] bg-white border rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B63A6] ${
+                        errors.name ? 'border-red-500' : 'border-[#C8D7E6]'
                       }`}
                     />
                     {errors.name && (
@@ -321,7 +313,7 @@ export function BookingSection({
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="booking-phone" className="block text-sm font-medium text-[#0E1A24]">
+                    <label htmlFor="booking-phone" className="block text-sm font-medium text-[#0D2238]">
                       {t.booking.phoneInputLabel}
                     </label>
                     <input
@@ -333,8 +325,8 @@ export function BookingSection({
                         if (errors.phone) setErrors({ ...errors, phone: undefined });
                       }}
                       placeholder={t.booking.phonePlaceholder}
-                      className={`w-full h-11 px-3.5 text-sm font-mono text-[#0E1A24] bg-white border rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F5C6E] ${
-                        errors.phone ? 'border-red-500' : 'border-[#CBD5E1]'
+                      className={`w-full h-11 px-3.5 text-sm text-[#0D2238] bg-white border rounded-lg tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B63A6] ${
+                        errors.phone ? 'border-red-500' : 'border-[#C8D7E6]'
                       }`}
                     />
                     {errors.phone && (
@@ -347,7 +339,7 @@ export function BookingSection({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="booking-address" className="block text-sm font-medium text-[#0E1A24]">
+                    <label htmlFor="booking-address" className="block text-sm font-medium text-[#0D2238]">
                       {t.booking.addressLabel}
                     </label>
                     <input
@@ -356,12 +348,12 @@ export function BookingSection({
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       placeholder={t.booking.addressPlaceholder}
-                      className="w-full h-11 px-3.5 text-sm text-[#0E1A24] bg-white border border-[#CBD5E1] rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F5C6E]"
+                      className="w-full h-11 px-3.5 text-sm text-[#0D2238] bg-white border border-[#C8D7E6] rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B63A6]"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="booking-service" className="block text-sm font-medium text-[#0E1A24]">
+                    <label htmlFor="booking-service" className="block text-sm font-medium text-[#0D2238]">
                       {t.booking.serviceLabel}
                     </label>
                     <select
@@ -370,7 +362,7 @@ export function BookingSection({
                       onChange={(e) =>
                         onSyncEstimate({ serviceId: e.target.value as ServiceId })
                       }
-                      className="w-full h-11 px-3.5 text-sm text-[#0E1A24] bg-white border border-[#CBD5E1] rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F5C6E]"
+                      className="w-full h-11 px-3.5 text-sm text-[#0D2238] bg-white border border-[#C8D7E6] rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B63A6]"
                     >
                       {SERVICES.map((s) => (
                         <option key={s.id} value={s.id}>
@@ -383,7 +375,7 @@ export function BookingSection({
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="space-y-1.5">
-                    <label htmlFor="booking-date" className="block text-sm font-medium text-[#0E1A24]">
+                    <label htmlFor="booking-date" className="block text-sm font-medium text-[#0D2238]">
                       {t.booking.dateLabel}
                     </label>
                     <input
@@ -395,8 +387,8 @@ export function BookingSection({
                         setDate(e.target.value);
                         if (errors.date) setErrors({ ...errors, date: undefined });
                       }}
-                      className={`w-full h-11 px-3.5 text-sm text-[#0E1A24] bg-white border rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F5C6E] ${
-                        errors.date ? 'border-red-500' : 'border-[#CBD5E1]'
+                      className={`w-full h-11 px-3.5 text-sm text-[#0D2238] bg-white border rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B63A6] ${
+                        errors.date ? 'border-red-500' : 'border-[#C8D7E6]'
                       }`}
                     />
                     {errors.date && (
@@ -407,14 +399,14 @@ export function BookingSection({
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="booking-slot" className="block text-sm font-medium text-[#0E1A24]">
+                    <label htmlFor="booking-slot" className="block text-sm font-medium text-[#0D2238]">
                       {t.booking.timeSlotLabel}
                     </label>
                     <select
                       id="booking-slot"
                       value={timeSlot}
                       onChange={(e) => setTimeSlot(e.target.value)}
-                      className="w-full h-11 px-3.5 text-sm text-[#0E1A24] bg-white border border-[#CBD5E1] rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F5C6E]"
+                      className="w-full h-11 px-3.5 text-sm text-[#0D2238] bg-white border border-[#C8D7E6] rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B63A6]"
                     >
                       {t.booking.timeSlots.map((slot) => (
                         <option key={slot} value={slot}>
@@ -425,7 +417,7 @@ export function BookingSection({
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="booking-area" className="block text-sm font-medium text-[#0E1A24]">
+                    <label htmlFor="booking-area" className="block text-sm font-medium text-[#0D2238]">
                       {t.booking.areaLabel}
                     </label>
                     <input
@@ -439,13 +431,13 @@ export function BookingSection({
                           areaSqm: Math.max(20, Math.min(1200, Number(e.target.value) || 20)),
                         })
                       }
-                      className="w-full h-11 px-3.5 text-sm font-mono tabular-nums text-[#0E1A24] bg-white border border-[#CBD5E1] rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F5C6E]"
+                      className="w-full h-11 px-3.5 text-sm tabular-nums text-[#0D2238] bg-white border border-[#C8D7E6] rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B63A6]"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="booking-notes" className="block text-sm font-medium text-[#0E1A24]">
+                  <label htmlFor="booking-notes" className="block text-sm font-medium text-[#0D2238]">
                     {t.booking.notesLabel}
                   </label>
                   <textarea
@@ -454,13 +446,13 @@ export function BookingSection({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder={t.booking.notesPlaceholder}
-                    className="w-full p-3.5 text-sm text-[#0E1A24] bg-white border border-[#CBD5E1] rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F5C6E] resize-none"
+                    className="w-full p-3.5 text-sm text-[#0D2238] bg-white border border-[#C8D7E6] rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B63A6] resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-6 text-sm font-semibold text-white bg-[#0F5C6E] hover:bg-[#0A4654] rounded-md transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0F5C6E]"
+                  className="w-full py-3.5 px-6 text-sm font-semibold text-white bg-[#0B63A6] hover:bg-[#084E84] rounded-lg transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0B63A6]"
                 >
                   {t.booking.submitBtn}
                 </button>

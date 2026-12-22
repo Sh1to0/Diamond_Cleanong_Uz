@@ -58,7 +58,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F8FA] text-[#0E1A24]">
+    <div className="min-h-screen flex flex-col bg-[#F4F7FA] text-[#0D2238]">
       <Header t={t} onNavigate={scrollToSection} />
 
       <main className="flex-1">

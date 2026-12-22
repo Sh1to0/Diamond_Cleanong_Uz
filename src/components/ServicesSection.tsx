@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { ArrowUpRight, Check, X } from 'lucide-react';
+import { useState } from 'react';
+import { Check } from 'lucide-react';
 import { SERVICES } from '../data/business';
 import type { TranslationBundle } from '../data/translations';
 import type { ServiceId } from '../types';
@@ -11,216 +11,122 @@ interface ServicesSectionProps {
 }
 
 export function ServicesSection({ t, onSelectForEstimate }: ServicesSectionProps) {
-  const [activeServiceId, setActiveServiceId] = useState<ServiceId | null>(null);
+  const [selectedId, setSelectedId] = useState<ServiceId>('wet-cleaning');
 
-  useEffect(() => {
-    if (!activeServiceId) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveServiceId(null);
-    };
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [activeServiceId]);
-
-  const activeText = activeServiceId ? t.servicesSection.items[activeServiceId] : null;
-  const activeConfig = activeServiceId ? SERVICES.find((s) => s.id === activeServiceId) : null;
+  const activeConfig = SERVICES.find((s) => s.id === selectedId) ?? SERVICES[0];
+  const activeText = t.servicesSection.items[selectedId];
 
   return (
-    <section id="services" className="w-full py-20 lg:py-24 bg-white border-b border-[#E2E7ED]">
+    <section id="services" className="w-full py-20 lg:py-28 bg-[#F4F7FA] border-b border-[#D6E1EC]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-        {/* Section header */}
-        <div className="max-w-2xl space-y-3 mb-12 lg:mb-14">
-          <p className="text-xs font-semibold tracking-wide text-[#0F5C6E]">
-            {t.servicesSection.kicker}
-          </p>
+        <div className="max-w-2xl space-y-4 mb-12 lg:mb-16">
           <h2
             style={{ textWrap: 'balance' }}
-            className="font-display text-[clamp(2rem,3.4vw,3rem)] leading-[1.1] font-semibold tracking-tight text-[#0E1A24]"
+            className="text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08] font-bold tracking-[-0.03em] text-[#0D2238]"
           >
             {t.servicesSection.title}
           </h2>
-          <p className="text-base text-[#4A5968] leading-relaxed">
+          <p className="text-[16px] leading-[1.6] text-[#42566B]">
             {t.servicesSection.subtitle}
           </p>
         </div>
 
-        {/* Asymmetric Editorial Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SERVICES.map((service) => {
-            const text = t.servicesSection.items[service.id];
-            const isWide = service.featuredSpan === 'wide';
-            const isKitchen = service.id === 'kitchen-deep';
-            const isSteam = service.id === 'steam-sanitary';
-
-            return (
-              <article
-                key={service.id}
-                className={`group flex flex-col justify-between bg-[#F7F8FA] border border-[#E2E7ED] rounded-lg overflow-hidden transition-colors duration-200 hover:border-[#0F5C6E]/45 ${
-                  isWide ? 'lg:col-span-2' : 'lg:col-span-1'
-                }`}
-              >
-                {/* Media or refined typographic visual band */}
-                {service.image && (
-                  <div className={`w-full overflow-hidden bg-[#E2E7ED] ${isWide ? 'aspect-[16/8]' : 'aspect-[4/3]'}`}>
-                    <SafeImage
-                      src={service.image}
-                      alt={text.title}
-                      fallbackTitle={text.title}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    />
-                  </div>
-                )}
-
-                <div className="flex flex-col justify-between flex-1 p-6 sm:p-8 gap-6">
-                  <div className="space-y-4">
-                    <div className="flex items-baseline justify-between gap-4 border-b border-[#E2E7ED] pb-3">
-                      <span className="font-mono text-xs text-[#64748B] tabular-nums">
-                        {service.index} · {text.durationHint}
-                      </span>
-                      <span className="font-mono text-xs font-medium text-[#0E1A24] tabular-nums shrink-0">
-                        {text.rateLabel}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-2xl sm:text-[28px] leading-tight font-semibold text-[#0E1A24]">
-                      {text.title}
-                    </h3>
-
-                    <p className="text-sm sm:text-[15px] leading-relaxed text-[#4A5968] max-w-[58ch]">
-                      {text.shortDesc}
-                    </p>
-
-                    {/* Preview concise checklist items for text-led cards */}
-                    {!service.image && (
-                      <ul className="pt-2 space-y-2.5">
-                        {text.checklist.slice(0, isSteam ? 4 : 3).map((item) => (
-                          <li key={item} className="flex items-start gap-2.5 text-sm text-[#334155]">
-                            <Check
-                              className="w-4 h-4 text-[#0F5C6E] shrink-0 mt-0.5"
-                              strokeWidth={2}
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-
-                    {isKitchen && (
-                      <p className="text-xs text-[#64748B] pt-1">
-                        Gas stove · Oven · Fridge · Range hood (Vityajka)
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#E2E7ED]/80">
-                    <button
-                      type="button"
-                      onClick={() => setActiveServiceId(service.id)}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0E1A24] hover:text-[#0F5C6E] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F5C6E] rounded-sm"
-                    >
-                      <span>{t.servicesSection.viewChecklist}</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => onSelectForEstimate(service.id)}
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-[#0F5C6E] hover:text-[#0A4654] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F5C6E] rounded-sm"
-                    >
-                      <span>{t.servicesSection.estimateThis}</span>
-                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Accessible Checklist Drawer / Modal */}
-      {activeServiceId && activeText && activeConfig && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="checklist-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0E1A24]/55 backdrop-blur-[2px]"
-          onClick={() => setActiveServiceId(null)}
-        >
+        {/* Open Interactive Master-Detail Layout — no repetitive card wall, no hidden modals */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left: Clean vertical selector list */}
           <div
-            className="w-full max-w-xl max-h-[90vh] overflow-y-auto bg-white rounded-lg border border-[#E2E7ED] shadow-2xl p-6 sm:p-8 space-y-6"
-            onClick={(e) => e.stopPropagation()}
+            role="tablist"
+            aria-label={t.servicesSection.kicker}
+            className="lg:col-span-5 divide-y divide-[#D6E1EC] border-y border-[#D6E1EC]"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#E2E7ED] pb-4">
-              <div className="space-y-1">
-                <p className="font-mono text-xs text-[#64748B] tabular-nums">
-                  {activeConfig.index} · {activeText.rateLabel}
-                </p>
-                <h3
-                  id="checklist-modal-title"
-                  className="font-display text-3xl font-semibold text-[#0E1A24]"
+            {SERVICES.map((service) => {
+              const item = t.servicesSection.items[service.id];
+              const isSelected = service.id === selectedId;
+
+              return (
+                <button
+                  key={service.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setSelectedId(service.id)}
+                  className={`w-full text-left py-5 px-4 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B63A6] ${
+                    isSelected
+                      ? 'bg-[#E7EFF6] text-[#0D2238]'
+                      : 'bg-transparent text-[#42566B] hover:bg-[#FFFFFF]/70 hover:text-[#0D2238]'
+                  }`}
                 >
-                  {activeText.checklistTitle}
-                </h3>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <span className="text-[17px] font-semibold text-[#0D2238] leading-snug">
+                      {item.title}
+                    </span>
+                    <span className="text-xs font-medium text-[#0B63A6] tabular-nums whitespace-nowrap shrink-0">
+                      {item.rateLabel}
+                    </span>
+                  </div>
+                  <p className="text-sm text-[#42566B] leading-relaxed mt-1.5 line-clamp-2">
+                    {item.shortDesc}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right: Live full service breakdown & checklist */}
+          <div
+            role="tabpanel"
+            className="lg:col-span-7 bg-[#FFFFFF] border border-[#D6E1EC] rounded-2xl overflow-hidden"
+          >
+            {activeConfig.image && (
+              <div className="w-full aspect-[16/8] overflow-hidden bg-[#E7EFF6]">
+                <SafeImage
+                  src={activeConfig.image}
+                  alt={activeText.title}
+                  fallbackTitle={activeText.title}
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <button
-                type="button"
-                aria-label={t.servicesSection.close}
-                onClick={() => setActiveServiceId(null)}
-                className="w-10 h-10 inline-flex items-center justify-center rounded-md text-[#4A5968] hover:text-[#0E1A24] hover:bg-[#F1F4F7] transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+            )}
 
-            <div className="space-y-1.5">
-              <p className="text-xs font-semibold text-[#0F5C6E]">
-                {t.servicesSection.idealForLabel}
-              </p>
-              <p className="text-sm text-[#4A5968] leading-relaxed">{activeText.idealFor}</p>
-            </div>
+            <div className="p-6 sm:p-9 space-y-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#E7EFF6] pb-5">
+                <div className="space-y-1.5">
+                  <h3 className="text-2xl sm:text-[28px] font-bold tracking-[-0.02em] text-[#0D2238]">
+                    {activeText.checklistTitle}
+                  </h3>
+                  <p className="text-sm text-[#5E7287]">{activeText.idealFor}</p>
+                </div>
+                <span className="text-sm font-semibold text-[#0B63A6] tabular-nums whitespace-nowrap">
+                  {activeText.rateLabel}
+                </span>
+              </div>
 
-            <div className="space-y-3">
-              <p className="text-xs font-semibold text-[#0E1A24]">
-                {t.servicesSection.includedLabel}
-              </p>
-              <ul className="divide-y divide-[#F1F4F7] border border-[#E2E7ED] rounded-md">
+              <ul className="space-y-3">
                 {activeText.checklist.map((task) => (
-                  <li key={task} className="flex items-start gap-3 px-4 py-3 text-sm text-[#334155]">
-                    <Check className="w-4 h-4 text-[#0F5C6E] shrink-0 mt-0.5" aria-hidden="true" />
+                  <li key={task} className="flex items-start gap-3 text-[15px] leading-snug text-[#0D2238]">
+                    <Check
+                      className="w-4 h-4 text-[#0B63A6] shrink-0 mt-1"
+                      strokeWidth={2.4}
+                      aria-hidden="true"
+                    />
                     <span>{task}</span>
                   </li>
                 ))}
               </ul>
-            </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => setActiveServiceId(null)}
-                className="px-4 py-2.5 text-sm font-medium text-[#4A5968] hover:text-[#0E1A24] transition-colors cursor-pointer"
-              >
-                {t.servicesSection.close}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const chosen = activeServiceId;
-                  setActiveServiceId(null);
-                  onSelectForEstimate(chosen);
-                }}
-                className="px-5 py-2.5 text-sm font-semibold text-white bg-[#0F5C6E] hover:bg-[#0A4654] rounded-md transition-colors cursor-pointer"
-              >
-                {t.servicesSection.estimateThis}
-              </button>
+              <div className="pt-3">
+                <button
+                  type="button"
+                  onClick={() => onSelectForEstimate(activeConfig.id)}
+                  className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-[#0B63A6] hover:bg-[#084E84] rounded-lg transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0B63A6]"
+                >
+                  {t.servicesSection.estimateThis}
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      )}
+      </div>
     </section>
   );
 }
